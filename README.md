@@ -19,30 +19,88 @@
 
 ---
 
-## Requirements
+## Hardware & Software Requirements
 
-- **Node.js ≥ 24.0.0** (tested on **Node.js v26.14.0**, uses built-in `node:sqlite` and `node:test` — **zero `npm install` dependencies required**)
+### 1. Compute Hardware (To Run PramaanAuto Software)
+PramaanAuto is lightweight and has zero heavy runtime dependencies:
+- **Minimum (Laptop / Dev / Pre-Check):**
+  - **CPU:** Dual-core x64 or ARM64 processor (Intel Core i3 / AMD Ryzen 3 or equivalent)
+  - **RAM:** `2 GB` free memory (`4 GB` system RAM)
+  - **Storage:** `150 MB` free disk space (for repository, sample WAV/CSV files, and SQLite audit DB)
+  - **OS:** Windows 10/11, Ubuntu 22.04+, or macOS 13+
+  - **Software:** **Node.js ≥ 24.0.0** (tested on v26.14.0, includes built-in `node:sqlite` and `node:test`), **Git**, and Chrome / Edge (for Canvas 2D UI & PDF dossier printing)
+- **Recommended (Lab Workstation / HIL Bench):**
+  - **CPU:** Quad-core x64 (Intel Core i5/i7 or AMD Ryzen 5/7)
+  - **RAM:** `8 GB+` (for multi-megabyte high-sample-rate WAV recordings and long ADAS drive logs)
+  - **Storage:** `10 GB+` SSD (for archiving customer test logs, WAVs, and SQLite compliance databases)
+
+### 2. Automotive & Test-Lab Hardware (To Capture Real Vehicle / Rig Data)
+PramaanAuto works out-of-the-box with its built-in sample datasets on any laptop. When connecting **real vehicles or lab rigs**, use the hardware below per compliance module:
+
+| Module | Required Field / Lab Hardware | Output Fed Into PramaanAuto |
+|---|---|---|
+| **AIS-156 Thermal & BMS** | CAN-to-USB adapter (e.g., Peak PCAN-USB / Kvaser / Vector) + BMS UART/CAN logger + K-type thermocouples / DAQ + UHF/HF RFID reader (for pack tag ID) | Exported CSV (`timeSec`, `packVoltageV`, `maxCellTempC`, `maxCellV`, `warningActive`, `contactorClosed`, etc.) |
+| **AIS-156 Am.5 BLE Security** | BLE USB dongle / sniffer (e.g., Nordic nRF52840 Dongle, Ubertooth One, or Linux BlueZ adapter) to inspect GATT services & capture pairing/command traces | BLE GATT & trace `.json` profile |
+| **India ADAS (AIS-162/186/188)** | Vehicle CAN logger + RTK-GPS/IMU + forward radar/camera perception ECU logging `egoSpeedKmh`, `targetLongitudinalDistM`, `targetLateralOffsetM`, `fcwActive`, `aebActive` | Drive-log `.csv` |
+| **AIS-173 AVAS Acoustics** | **IEC 61672 Class 1** calibrated measurement microphone (2 m from vehicle centerline) + **94 dB / 114 dB** acoustic calibrator + USB audio interface (`16 kHz` or `44.1/48 kHz` PCM) + OBD-II/GPS speed sync | Uncompressed PCM `.wav` files at `10 km/h`, `20 km/h`, and `reverse` |
+| **AIS-189/190 OTA SUMS** | Vehicle diagnostic/OTA backend or ECU build server generating software manifest & RXSWIN metadata | OTA campaign `.json` manifest |
 
 ---
 
-## Quick Start
+## Step-by-Step Setup Guide
 
+### Step 1: Install Prerequisites
+1. **Install Git:**
+   - Windows: `winget install Git.Git` (or download from https://git-scm.com)
+   - Ubuntu/Debian: `sudo apt update && sudo apt install -y git`
+2. **Install Node.js (v24 or v26 LTS/Current):**
+   - Windows: `winget install OpenJS.NodeJS` (or download from https://nodejs.org)
+   - Ubuntu/Debian (via NodeSource or `nvm`): install Node.js `>= 24`
+3. Verify versions in terminal:
+   ```powershell
+   git --version
+   node --version   # Must be v24.0.0 or higher
+   ```
+
+### Step 2: Clone the Repository
 ```powershell
-# 1. Clone the repository
 git clone https://github.com/Raone-2110/Raone-Auto.git
 cd Raone-Auto
+```
+*(Notice there is **no `npm install` step** needed — PramaanAuto uses zero third-party npm packages.)*
 
-# 2. (Optional) Regenerate sample Indian automotive CSV / JSON / WAV datasets
+### Step 3: Generate Sample Test Datasets
+Generate the built-in Indian automotive test CSVs, BLE/OTA JSONs, and real 16-bit PCM `.wav` AVAS recordings inside `samples/`:
+```powershell
 npm run generate-samples
-
-# 3. Run the automated verification suite (6/6 tests)
-npm test
-
-# 4. Start the Web Workbench & REST API server
-npm start
 ```
 
+### Step 4: Verify Installation with the Automated Test Suite
+Run all unit and end-to-end HTTP + SQLite integration tests:
+```powershell
+npm test
+```
+Expected result: **`6/6` tests passing** (`AIS-156 Thermal`, `AIS-156 Am.5 BLE`, `India-Edge ADAS`, `AIS-173 AVAS DSP`, `AIS-189/190 OTA SUMS`, and `HTTP Server & SQLite Store`).
+
+### Step 5: Launch the Web Workbench
+```powershell
+npm start
+```
 Open **http://127.0.0.1:4173** in Chrome or Edge.
+- Optional custom port/host:
+  ```powershell
+  $env:PORT=8080; $env:HOST='0.0.0.0'; npm start   # Windows PowerShell
+  PORT=8080 HOST=0.0.0.0 npm start                # Linux / macOS
+  ```
+- Click **Run Sample Suite** in the top bar to execute all 5 compliance engines and populate the SQLite database (`data/pramaan.db`).
+
+### Step 6: Run Headless CLI / Export PDF Dossier (Optional)
+Run individual checks from terminal or HIL bench scripts and export a printable dossier:
+```powershell
+node src/cli.mjs thermal --file samples/ais156-thermal-pass.csv --save
+node src/cli.mjs dossier --out data/pre-homologation-dossier.html
+```
+Open the generated HTML dossier (or `http://127.0.0.1:4173/api/dossier`) in Chrome/Edge and press **`Ctrl + P` → Save as PDF**.
 
 ---
 
