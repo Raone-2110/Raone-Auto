@@ -1,0 +1,33 @@
+{
+  "campaignId": "OTA-2026-IND-042",
+  "vehiclePlatform": "Shakti-eBus 12m (M3)",
+  "tacReference": "ARAI/CMVR/TAC-2026-8812",
+  "security": {
+    "safeParkPrecondition": true,
+    "atomicRollbackSupported": true,
+    "manifestSigned": true,
+    "taraCompleted": true
+  },
+  "changedModules": [
+    {
+      "ecuName": "AEBS_RADAR_CTRL",
+      "domain": "AEBS",
+      "fromVersion": "3.1.0",
+      "toVersion": "3.2.4",
+      "rxswinBefore": "IN-AEBS-0310",
+      "rxswinAfter": "IN-AEBS-0324",
+      "affectsTypeApprovedParameters": true,
+      "changeSummary": "Tuned auto-rickshaw cut-in TTC threshold from 2.4s to 2.1s under AIS-162."
+    },
+    {
+      "ecuName": "INFOTAINMENT_IVI",
+      "domain": "HMI",
+      "fromVersion": "5.0.1",
+      "toVersion": "5.0.2",
+      "rxswinBefore": "IN-IVI-0501",
+      "rxswinAfter": "IN-IVI-0501",
+      "affectsTypeApprovedParameters": false,
+      "changeSummary": "Hindi/Marathi cluster translation strings update."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "deviceName": "BharatScoot-BMS-L2-Prod",
+  "bleAddress": "A4:C1:38:9E:12:99",
+  "firmwareVersion": "v2.1.0-ais156-am5",
+  "antiReplayNonce": true,
+  "sessionRollingCounter": true,
+  "pairing": {
+    "ioCapability": "DisplayYesNo",
+    "mitmProtection": true,
+    "leSecureConnections": true,
+    "staticOrDefaultPin": false
+  },
+  "fota": {
+    "signedFirmwareRequired": true,
+    "signatureAlgorithm": "ECDSA-P256",
+    "secureBootEnabled": true,
+    "rollbackProtection": true
+  },
+  "gattServices": [
+    {
+      "uuid": "0x1819",
+      "name": "BMS Telemetry Service",
+      "characteristics": [
+        {
+          "uuid": "0x2A19",
+          "name": "Pack_SoC_Voltage",
+          "category": "telemetry",
+          "properties": [
+            "read",
+            "notify"
+          ],
+          "encrypted": true
+        },
+        {
+          "uuid": "0xFF01",
+          "name": "Cell_Temps_Array",
+          "category": "telemetry",
+          "properties": [
+            "read",
+            "notify"
+          ],
+          "encrypted": true
+        }
+      ]
+    },
+    {
+      "uuid": "0xFF10",
+      "name": "BMS Control Service",
+      "characteristics": [
+        {
+          "uuid": "0xFF11",
+          "name": "Discharge_Contactor_Cutoff",
+          "category": "control",
+          "properties": [
+            "write"
+          ],
+          "encrypted": true,
+          "authenticated": true,
+          "signedCommand": true
+        }
+      ]
+    }
+  ],
+  "packetTrace": [
+    {
+      "seq": 1,
+      "type": "TELEMETRY",
+      "char": "Pack_SoC_Voltage",
+      "authenticated": true,
+      "encrypted": true,
+      "accepted": true
+    },
+    {
+      "seq": 2,
+      "type": "COMMAND",
+      "command": "CUTOFF_DISCHARGE_MOSFET",
+      "authenticated": false,
+      "isReplay": false,
+      "accepted": false
+    },
+    {
+      "seq": 3,
+      "type": "COMMAND",
+      "command": "CUTOFF_DISCHARGE_MOSFET",
+      "authenticated": true,
+      "isReplay": true,
+      "accepted": false
+    }
+  ]
+}

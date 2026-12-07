@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PramaanAuto — Project Synopsis</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 16mm 18mm 16mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.48;
+      font-size: 10.5pt;
+      margin: 0;
+    }
+    .cover-banner {
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 24px 26px;
+      border-radius: 10px;
+      border-left: 6px solid #f97316;
+      margin-bottom: 18px;
+    }
+    .cover-kicker {
+      font-size: 8.5pt;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fb923c;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .cover-banner h1 {
+      margin: 0 0 8px 0;
+      font-size: 21pt;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+    .cover-sub {
+      margin: 0;
+      font-size: 10.5pt;
+      color: #cbd5e1;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .meta-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #f8fafc;
+    }
+    .meta-box span {
+      display: block;
+      font-size: 8pt;
+      text-transform: uppercase;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .meta-box strong {
+      font-size: 9.5pt;
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #0f172a;
+      border-bottom: 2px solid #f97316;
+      padding-bottom: 4px;
+      margin: 18px 0 10px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.8pt;
+      color: #1e293b;
+      margin: 12px 0 4px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; text-align: justify; }
+    ul { margin: 4px 0 10px 18px; padding: 0; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9.3pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 9pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .callout {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 4px solid #f97316;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .arch-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      background: #ffffff;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .badge-pass {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+    }
+    .badge-fail {
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+    }
+    .page-break { page-break-before: always; }
+    .footer-note {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 8.5pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover-banner">
+    <div class="cover-kicker">Project Synopsis · Automotive &amp; Homologation Software (India)</div>
+    <h1>PramaanAuto: Unified Pre-Homologation &amp; Automotive Compliance Testing Workbench</h1>
+    <p class="cover-sub">Automated pre-certification validation for Indian Electric Vehicles, Commercial Vehicle ADAS, AVAS Acoustics, BMS Cybersecurity, and OTA Software Traceability (AIS-156, AIS-173, AIS-162/186/188, AIS-189/190)</p>
+  </div>
+
+  <div class="meta-strip">
+    <div class="meta-box"><span>Target Ecosystem</span><strong>ARAI / ICAT / GARC / OEMs</strong></div>
+    <div class="meta-box"><span>Standards Covered</span><strong>AIS-156, 162, 173, 186–190</strong></div>
+    <div class="meta-box"><span>Architecture</span><strong>Node.js 26 + SQLite + Canvas</strong></div>
+    <div class="meta-box"><span>Interfaces</span><strong>Web Workbench + REST + CLI</strong></div>
+  </div>
+
+  <h2>1. Problem Statement &amp; Indian Industry Gap</h2>
+  <p>
+    India’s automotive and homologation testing ecosystem—anchored by agencies such as the <strong>Automotive Research Association of India (ARAI)</strong>, the <strong>International Centre for Automotive Technology (ICAT)</strong>, and the <strong>Global Automotive Research Centre (GARC)</strong> under CMVR Rule 126—is undergoing a rapid regulatory transformation across 2025–2027. Original Equipment Manufacturers (OEMs), EV startups, battery pack assemblers, and Tier-1 suppliers face several overlapping mandates simultaneously:
+  </p>
+  <ul>
+    <li><strong>EV Battery Thermal &amp; BMS Wireless Cybersecurity (AIS-156 Rev. 3 &amp; Amendment 5):</strong> Battery packs must provide at least <strong>5 minutes (300 s)</strong> of early audio-visual warning before a severe thermal event (Annex 8J), maintain RFID traceability and permanent BMS data logging, and pass mandatory Bluetooth/BLE cybersecurity audits preventing unauthorized pairing, telemetry harvesting, and remote contactor cutoff.</li>
+    <li><strong>Commercial Vehicle ADAS &amp; Bharat NCAP 2.0 (AIS-162, AIS-186, AIS-188):</strong> Heavy passenger and goods vehicles (M2, M3, N2, N3) require AEBS, Blind Spot Information Systems (BSIS), Moving Off Information Systems (MOIS), and LDWS. Imported Western ADAS validation suites are expensive and do not natively evaluate Indian road edge cases (auto-rickshaws, two-wheeler cut-ins, mixed traffic).</li>
+    <li><strong>Mandatory EV Acoustic Alerting (AIS-173 / AVAS):</strong> Electric and hybrid M/N category vehicles require speed-proportional pedestrian warning sounds meeting strict overall dB(A), 1/3-octave band (160 Hz – 5,000 Hz), and &ge;0.8%/km/h pitch-shift thresholds.</li>
+    <li><strong>Software-Defined Vehicle Governance (AIS-189 CSMS &amp; AIS-190 SUMS):</strong> Over-the-Air (OTA) firmware updates across ECUs can invalidate Type Approval Certificates unless RXSWIN software identifiers and impacted parameters are tracked against ARAI/ICAT Extension-of-Approval rules.</li>
+  </ul>
+  <div class="callout">
+    <strong>Core Gap Addressed:</strong> India currently lacks an affordable, unified, vendor-neutral <em>pre-homologation</em> software workbench that lets OEMs and testing labs validate raw telemetry, WAV audio, BLE GATT profiles, ADAS cut-in logs, and OTA manifests locally before paying for expensive official track or chamber bookings.
+  </div>
+
+  <h2>2. Objectives of PramaanAuto</h2>
+  <ul>
+    <li>Build a zero-external-dependency, locally runnable compliance testing platform combining an interactive <strong>Web Engineering Workbench</strong>, a <strong>REST API</strong>, and a headless <strong>CLI runner</strong> for Hardware-in-the-Loop (HIL) benches and CI/CD pipelines.</li>
+    <li>Implement deterministic mathematical and protocol validation engines directly aligned with published Indian AIS thresholds—not static mockups.</li>
+    <li>Provide visual diagnostic aids for test engineers: thermal propagation timeline curves, animated 2D top-down Indian traffic ADAS replay, and 1/3-octave acoustic spectrum charts.</li>
+    <li>Persist all audit runs in an embedded SQLite database (<code>node:sqlite</code>) and generate printable <strong>ARAI/ICAT Pre-Homologation Compliance Dossiers</strong>.</li>
+  </ul>
+
+  <h2>3. System Architecture</h2>
+  <div class="arch-box">
+    <svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Segoe UI, sans-serif;">
+      <rect x="8" y="14" width="170" height="190" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="93" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Test Inputs</text>
+      <rect x="20" y="50" width="146" height="28" rx="5" fill="#fff7ed" stroke="#fb923c"/>
+      <text x="93" y="68" text-anchor="middle" font-size="9.5" fill="#9a3412">BMS Thermal CSV + RFID</text>
+      <rect x="20" y="86" width="146" height="28" rx="5" fill="#fff7ed" stroke="#fb923c"/>
+      <text x="93" y="104" text-anchor="middle" font-size="9.5" fill="#9a3412">BLE GATT &amp; Trace JSON</text>
+      <rect x="20" y="122" width="146" height="28" rx="5" fill="#fff7ed" stroke="#fb923c"/>
+      <text x="93" y="140" text-anchor="middle" font-size="9.5" fill="#9a3412">ADAS Kinematics CSV</text>
+      <rect x="20" y="158" width="146" height="28" rx="5" fill="#fff7ed" stroke="#fb923c"/>
+      <text x="93" y="176" text-anchor="middle" font-size="9.5" fill="#9a3412">AVAS PCM .WAV + OTA JSON</text>
+
+      <line x1="178" y1="109" x2="210" y2="109" stroke="#475569" stroke-width="2"/>
+      <polygon points="210,104 220,109 210,114" fill="#475569"/>
+
+      <rect x="220" y="14" width="300" height="190" rx="8" fill="#0f172a"/>
+      <text x="370" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#f97316">PramaanAuto Core Engines (Node.js 26)</text>
+      <rect x="234" y="48" width="272" height="26" rx="4" fill="#1e293b" stroke="#334155"/>
+      <text x="370" y="65" text-anchor="middle" font-size="9.5" fill="#e2e8f0">1. AIS-156 Thermal &amp; Annex 8J Analyzer</text>
+      <rect x="234" y="80" width="272" height="26" rx="4" fill="#1e293b" stroke="#334155"/>
+      <text x="370" y="97" text-anchor="middle" font-size="9.5" fill="#e2e8f0">2. AIS-156 Am.5 BLE Cybersecurity Auditor</text>
+      <rect x="234" y="112" width="272" height="26" rx="4" fill="#1e293b" stroke="#334155"/>
+      <text x="370" y="129" text-anchor="middle" font-size="9.5" fill="#e2e8f0">3. India-Edge ADAS Kinematic Scorer</text>
+      <rect x="234" y="144" width="272" height="26" rx="4" fill="#1e293b" stroke="#334155"/>
+      <text x="370" y="161" text-anchor="middle" font-size="9.5" fill="#e2e8f0">4. AIS-173 FFT / 1/3-Octave AVAS DSP</text>
+      <rect x="234" y="176" width="272" height="22" rx="4" fill="#1e293b" stroke="#334155"/>
+      <text x="370" y="191" text-anchor="middle" font-size="9.5" fill="#e2e8f0">5. AIS-189/190 OTA RXSWIN Impact Engine</text>
+
+      <line x1="520" y1="109" x2="552" y2="109" stroke="#475569" stroke-width="2"/>
+      <polygon points="552,104 562,109 552,114" fill="#475569"/>
+
+      <rect x="562" y="14" width="190" height="190" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+      <text x="657" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Outputs &amp; Storage</text>
+      <rect x="576" y="52" width="162" height="36" rx="5" fill="#ecfeff" stroke="#06b6d4"/>
+      <text x="657" y="68" text-anchor="middle" font-size="9.5" font-weight="600" fill="#155e75">Interactive Web UI</text>
+      <text x="657" y="81" text-anchor="middle" font-size="8.5" fill="#0e7490">Canvas Replay &amp; Charts</text>
+      <rect x="576" y="96" width="162" height="32" rx="5" fill="#f0fdf4" stroke="#22c55e"/>
+      <text x="657" y="116" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534">CLI Automation (Exit 0/1)</text>
+      <rect x="576" y="136" width="162" height="54" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+      <text x="657" y="155" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e40af">SQLite (node:sqlite)</text>
+      <text x="657" y="170" text-anchor="middle" font-size="8.5" fill="#1d4ed8">+ Printable HTML/PDF</text>
+      <text x="657" y="182" text-anchor="middle" font-size="8.5" fill="#1d4ed8">Homologation Dossier</text>
+    </svg>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>4. Core Modules &amp; Engineering Methodology</h2>
+
+  <h3>4.1 AIS-156 / AIS-038 Rev.2 EV Battery Thermal Propagation Analyzer</h3>
+  <p>
+    Ingests timestamped BMS telemetry CSVs (<code>packVoltageV</code>, <code>packCurrentA</code>, <code>maxCellTempC</code>, <code>minCellTempC</code>, <code>maxCellV</code>, <code>minCellV</code>, <code>socPct</code>, <code>warningActive</code>, <code>contactorClosed</code>, <code>smokeOrFireEvent</code>). Computes instantaneous thermal gradient (<code>dT/dt</code>), verifies Annex 8J <strong>&ge;300 s early warning lead time</strong> before severe thermal events, confirms HV contactor isolation, flags cell voltage imbalance (&Delta;V &gt; 0.15 V), and audits RFID pack traceability and logging completeness.
+  </p>
+
+  <h3>4.2 AIS-156 Amendment 5 BMS Wireless / BLE Cybersecurity Auditor</h3>
+  <p>
+    Evaluates BMS GATT service definitions, Bluetooth LE pairing configuration, FOTA metadata, and captured packet traces across 5 security clauses (<code>BLE-01</code> through <code>BLE-05</code>): Just-Works/default-PIN pairing exposure, unencrypted telemetry characteristics, unauthenticated discharge contactor cutoff commands, missing anti-replay session nonces, and unsigned firmware flashing. Computes a 0–100 risk score and generates firmware remediation guidance.
+  </p>
+
+  <h3>4.3 India-Edge ADAS &amp; Bharat NCAP 2.0 Kinematic Validator (AIS-162 / 186 / 188)</h3>
+  <p>
+    Processes frame-by-frame vehicle and Vulnerable Road User (VRU) trajectories (including swerving auto-rickshaws, two-wheelers, and pedestrians). Computes instantaneous Time-to-Collision (<code>TTC</code>), Forward Collision Warning (FCW) lead time (&ge;0.8 s), verifies that autonomous emergency braking does <strong>not</strong> initiate prematurely before <code>TTC &le; 3.0 s</code> (AIS-162 &sect;5.2), detects phantom/false-positive braking outside the ego corridor, and evaluates AIS-186 BSIS blind-spot and AIS-188 LDWS lane-departure coverage. Includes an animated 2D top-down traffic replay canvas.
+  </p>
+
+  <h3>4.4 AIS-173 AVAS Acoustic Compliance DSP Engine</h3>
+  <p>
+    Decodes uncompressed 8/16/24/32-bit PCM <code>.wav</code> recordings, applies a Hann window, runs an in-place Cooley-Tukey Radix-2 FFT, applies the IEC 61672 A-weighting curve, and integrates energy across 16 standard 1/3-octave bands (<code>160 Hz – 5,000 Hz</code>). Validates overall dB(A) limits (<code>50–75 dB(A)</code> at 10 km/h, <code>56–75 dB(A)</code> at 20 km/h, <code>&ge;47 dB(A)</code> reverse), confirms &ge;2 passing bands spanning both &le;1,600 Hz and &gt;1,600 Hz, and verifies <strong>&ge;0.8% per km/h</strong> dominant-tone frequency shift across speeds.
+  </p>
+
+  <h3>4.5 AIS-189 (CSMS) &amp; AIS-190 (SUMS) OTA Traceability &amp; Dossier Generator</h3>
+  <p>
+    Evaluates OTA software campaigns for RXSWIN identifier increments on type-approval-affecting ECUs, safe-park/atomic-rollback preconditions, and cryptographic manifest signatures. Outputs an actionable decision (<code>CLEARED_FOR_OTA_ROLLOUT</code>, <code>SUBMIT_EXTENSION_OF_APPROVAL</code>, <code>HOLD_FOR_ARAI_ICAT_RETEST</code>, or <code>BLOCKED_NON_COMPLIANT</code>) and compiles all saved SQLite runs into a printable pre-homologation HTML/PDF dossier.
+  </p>
+
+  <h2>5. Technology Stack</h2>
+  <table>
+    <thead>
+      <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Runtime &amp; Language</td><td>Node.js v26.14 (ES Modules)</td><td>Zero-dependency backend server, DSP math, kinematics, and CLI</td></tr>
+      <tr><td>Database</td><td><code>node:sqlite</code> (<code>DatabaseSync</code>)</td><td>Embedded local persistence of test runs, summaries, and audit payloads</td></tr>
+      <tr><td>Frontend Workbench</td><td>HTML5, CSS3, Vanilla JS, Canvas 2D</td><td>Interactive test-lab UI, thermal curves, 2D ADAS replay, 1/3-octave bars</td></tr>
+      <tr><td>Testing</td><td><code>node:test</code> &amp; <code>node:assert/strict</code></td><td>Automated unit &amp; live HTTP integration test suite</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Verified Implementation &amp; Test Results</h2>
+  <p>
+    All engines were validated through automated tests (<code>6/6</code> passing in <code>tests/pramaan.test.mjs</code>), CLI execution, and live HTTP API calls against the running server (<code>http://127.0.0.1:4173</code>):
+  </p>
+  <table>
+    <thead>
+      <tr><th>Compliance Module</th><th>Specimen / Scenario</th><th>Status</th><th>Observed Key Metrics</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>AIS-156 Thermal</td>
+        <td><code>ais156-thermal-pass.csv</code> / <code>fail.csv</code></td>
+        <td><span class="badge-pass">PASS</span> / <span class="badge-fail">FAIL</span></td>
+        <td>Pass: 340 s warning lead (&ge;300 s), 148.6 &deg;C peak · Fail: 80 s late warning</td>
+      </tr>
+      <tr>
+        <td>AIS-156 Am.5 BLE</td>
+        <td>Vulnerable vs. Hardened 2W BMS</td>
+        <td><span class="badge-fail">FAIL</span> / <span class="badge-pass">PASS</span></td>
+        <td>Vulnerable: 100/100 CRITICAL risk (5 findings) · Hardened: 0/100 risk</td>
+      </tr>
+      <tr>
+        <td>India ADAS (AIS-162)</td>
+        <td>Auto-rickshaw cut-in (<code>adas-auto-cutin-pass.csv</code>)</td>
+        <td><span class="badge-pass">PASS</span></td>
+        <td>AEB @ TTC = 2.0 s (&le;3.0 s), 7.2 m/s&sup2; decel, 5.58 m clearance, 0 false positives</td>
+      </tr>
+      <tr>
+        <td>AIS-173 AVAS DSP</td>
+        <td>Synthesized 16-bit WAVs (Pass vs. No-Pitch Fail)</td>
+        <td><span class="badge-pass">PASS</span> / <span class="badge-fail">FAIL</span></td>
+        <td>Pass: 55.75 dB(A) @10 km/h, 61.33 dB(A) @20 km/h, +1.2%/km/h shift</td>
+      </tr>
+      <tr>
+        <td>AIS-189/190 OTA</td>
+        <td>eBus AEBS threshold OTA manifest</td>
+        <td><span class="badge-pass">PASS</span></td>
+        <td>Decision: <code>HOLD_FOR_ARAI_ICAT_RETEST</code> (flags AIS-162/188/BNCAP impact)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7. Applications &amp; Future Scope</h2>
+  <ul>
+    <li><strong>Target Users:</strong> Indian 2W/3W/4W EV startups, commercial vehicle OEMs, battery pack assemblers, Tier-1 ADAS/BMS suppliers, and NABL-accredited private testing labs.</li>
+    <li><strong>Future Enhancements:</strong> Native ASAM MDF4 / Vector BLF CAN-bus binary decoders with DBC signal mapping, live hardware BLE dongle integration (Noble/BlueZ), OpenSCENARIO export for CARLA/ROS2 HIL rigs, and digital cryptographic signing of exported ARAI/ICAT pre-compliance dossiers.</li>
+  </ul>
+
+  <div class="footer-note">
+    <span>PramaanAuto Project Synopsis · Workspace: <code>c:\Users\panka\codes\pramaan-auto</code></span>
+    <span>Generated: December 2026</span>
+  </div>
+</body>
+</html>

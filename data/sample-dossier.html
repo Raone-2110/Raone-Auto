@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PramaanAuto Pre-Homologation Compliance Dossier</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 32px; color: #0f172a; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .meta { color: #475569; font-size: 13px; margin-bottom: 24px; }
+    .kpis { display: flex; gap: 16px; margin-bottom: 24px; }
+    .kpi { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 18px; min-width: 140px; }
+    .kpi strong { display: block; font-size: 22px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+    .pass { background: #dcfce7; color: #166534; }
+    .fail { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <h1>PramaanAuto — ARAI / ICAT Pre-Homologation Dossier</h1>
+  <div class="meta">Platform: Indian EV / CV Platform | Generated: 2026-12-07T17:17:20.593Z | Standards: AIS-156, AIS-173, AIS-162/186/188, AIS-189/190</div>
+  <div class="kpis">
+    <div class="kpi"><span>Total Tests</span><strong>4</strong></div>
+    <div class="kpi"><span>Passed</span><strong style="color:#166534">4</strong></div>
+    <div class="kpi"><span>Failed</span><strong style="color:#991b1b">0</strong></div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Run ID</th><th>Module</th><th>Standard</th><th>Target / Specimen</th><th>Status</th><th>Timestamp</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td><code>PRM-1796663840478-NFKVV</code></td>
+          <td>ota</td>
+          <td>AIS-189 (CSMS) &amp; AIS-190 (SUMS / OTA)</td>
+          <td>OTA-2026-IND-042</td>
+          <td><span class="badge pass">PASS</span></td>
+          <td>2026-12-07T17:17:20.478Z</td>
+        </tr>
+        <tr>
+          <td><code>PRM-1796663840360-WS74S</code></td>
+          <td>avas</td>
+          <td>AIS-173 (UN R138 Aligned)</td>
+          <td>EV-AVAS-Unit</td>
+          <td><span class="badge pass">PASS</span></td>
+          <td>2026-12-07T17:17:20.360Z</td>
+        </tr>
+        <tr>
+          <td><code>PRM-1796663840145-NG6TV</code></td>
+          <td>adas</td>
+          <td>AIS-162 (AEBS) / AIS-186 (BSIS) / AIS-188 (LDWS)</td>
+          <td>adas-auto-cutin-pass.csv</td>
+          <td><span class="badge pass">PASS</span></td>
+          <td>2026-12-07T17:17:20.145Z</td>
+        </tr>
+        <tr>
+          <td><code>PRM-1796663840033-R7EI0</code></td>
+          <td>thermal</td>
+          <td>AIS-156 (Rev. 3 / Am. 5)</td>
+          <td>ais156-thermal-pass.csv</td>
+          <td><span class="badge pass">PASS</span></td>
+          <td>2026-12-07T17:17:20.033Z</td>
+        </tr></tbody>
+  </table>
+</body>
+</html>

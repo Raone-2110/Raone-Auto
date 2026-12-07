@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PramaanAuto — India Automotive Pre-Homologation Workbench</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">IN</div>
+        <div>
+          <div class="brand-name">PramaanAuto</div>
+          <div class="brand-sub">AIS Pre-Homologation Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-tab="overview">Overview &amp; Dossier</button>
+        <button class="nav-item" data-tab="thermal">AIS-156 Thermal &amp; BMS</button>
+        <button class="nav-item" data-tab="ble">AIS-156 Am.5 BLE Security</button>
+        <button class="nav-item" data-tab="adas">India ADAS (AIS-162/186/188)</button>
+        <button class="nav-item" data-tab="avas">AIS-173 AVAS Acoustics</button>
+        <button class="nav-item" data-tab="ota">AIS-189/190 OTA &amp; SUMS</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="reg-pill">ARAI / ICAT / BNCAP Ready</div>
+        <a class="dossier-link" href="/api/dossier" target="_blank" rel="noopener">Open Printable Dossier</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Pre-Homologation Overview</h1>
+          <p id="pageSubtitle">Unified compliance validation for Indian EVs, Commercial Vehicles, and Testing Agencies</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="runFullSuiteBtn" class="btn btn-primary">Run Sample Suite</button>
+        </div>
+      </header>
+
+      <!-- OVERVIEW TAB -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid" id="overviewKpis"></div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Saved Pre-Homologation Test Runs (SQLite)</h2>
+            <button id="refreshRunsBtn" class="btn btn-ghost">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Run UID</th>
+                  <th>Module</th>
+                  <th>Standard</th>
+                  <th>Specimen</th>
+                  <th>Status</th>
+                  <th>Timestamp</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="runsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- AIS-156 THERMAL TAB -->
+      <section class="tab-panel" id="tab-thermal">
+        <div class="split-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>AIS-156 Annex 8J Thermal Input</h2>
+              <div class="btn-row">
+                <button class="btn btn-ghost" id="loadThermalPass">Load Pass Sample</button>
+                <button class="btn btn-ghost" id="loadThermalFail">Load Fail Sample</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Pack ID <input id="thermalPackId" value="BHARAT-L2-48V30AH" /></label>
+              <label>RFID Tag ID <input id="thermalRfid" value="IND-REESS-RFID-2026-009" /></label>
+            </div>
+            <label class="file-label">Upload BMS CSV <input type="file" id="thermalFileInput" accept=".csv" /></label>
+            <textarea id="thermalCsvInput" rows="10" placeholder="Paste BMS thermal propagation CSV..."></textarea>
+            <button class="btn btn-primary" id="runThermalBtn">Analyze Thermal Propagation</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Thermal Propagation Curve &amp; 5-Min Warning Window</h2>
+              <span id="thermalStatusBadge" class="badge">READY</span>
+            </div>
+            <canvas id="thermalCanvas" width="640" height="260"></canvas>
+            <div id="thermalMetrics" class="mini-kpis"></div>
+            <div id="thermalChecks" class="checks-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AIS-156 AM.5 BLE TAB -->
+      <section class="tab-panel" id="tab-ble">
+        <div class="split-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>BLE GATT &amp; Packet Trace Profile</h2>
+              <div class="btn-row">
+                <button class="btn btn-ghost" id="loadBleVuln">Load Vulnerable BMS</button>
+                <button class="btn btn-ghost" id="loadBleHardened">Load Hardened BMS</button>
+              </div>
+            </div>
+            <label class="file-label">Upload BLE Profile JSON <input type="file" id="bleFileInput" accept=".json" /></label>
+            <textarea id="bleJsonInput" rows="14" placeholder="Paste BLE GATT & trace JSON..."></textarea>
+            <button class="btn btn-primary" id="runBleBtn">Run Amendment 5 Security Audit</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>BMS Cybersecurity Audit Findings</h2>
+              <span id="bleStatusBadge" class="badge">READY</span>
+            </div>
+            <div id="bleMetrics" class="mini-kpis"></div>
+            <div id="bleFindings" class="checks-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INDIA ADAS TAB -->
+      <section class="tab-panel" id="tab-adas">
+        <div class="split-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Indian Traffic ADAS Drive Log</h2>
+              <button class="btn btn-ghost" id="loadAdasPass">Load Auto-Rickshaw Cut-In</button>
+            </div>
+            <div class="form-row">
+              <label>Scenario Name <input id="adasScenarioName" value="Pune-Auto-CutIn-AEBS" /></label>
+              <label>Target Type
+                <select id="adasTargetType">
+                  <option value="auto_rickshaw">Auto-Rickshaw</option>
+                  <option value="two_wheeler">Two-Wheeler</option>
+                  <option value="pedestrian">Pedestrian</option>
+                  <option value="truck">Commercial Truck</option>
+                </select>
+              </label>
+            </div>
+            <label class="file-label">Upload ADAS CSV <input type="file" id="adasFileInput" accept=".csv" /></label>
+            <textarea id="adasCsvInput" rows="10" placeholder="Paste ADAS kinematics CSV..."></textarea>
+            <button class="btn btn-primary" id="runAdasBtn">Validate ADAS Kinematics</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Top-Down Indian Traffic Replay &amp; TTC Scorer</h2>
+              <span id="adasStatusBadge" class="badge">READY</span>
+            </div>
+            <canvas id="adasCanvas" width="640" height="240"></canvas>
+            <div class="replay-controls">
+              <button class="btn btn-ghost" id="adasPlayBtn">Play / Pause</button>
+              <input type="range" id="adasScrubber" min="0" max="0" value="0" />
+              <span id="adasFrameReadout" class="mono-readout">t = 0.0s</span>
+            </div>
+            <div id="adasMetrics" class="mini-kpis"></div>
+            <div id="adasChecks" class="checks-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AIS-173 AVAS TAB -->
+      <section class="tab-panel" id="tab-avas">
+        <div class="split-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>AIS-173 AVAS WAV Input</h2>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="runAvasSamplePass">Run Real WAV Sample (PASS)</button>
+                <button class="btn btn-ghost" id="runAvasSampleFail">Run Real WAV Sample (FAIL)</button>
+              </div>
+            </div>
+            <p class="hint">Upload calibrated 2-meter pass-by WAV files (or run the synthesized WAV samples above to inspect the FFT + 1/3-octave filterbank).</p>
+            <div class="form-stack">
+              <label>Vehicle Model <input id="avasModel" value="Garuda-EV-Sedan" /></label>
+              <label>10 km/h Forward (.wav) <input type="file" id="avasWav10" accept=".wav,audio/wav" /></label>
+              <label>20 km/h Forward (.wav) <input type="file" id="avasWav20" accept=".wav,audio/wav" /></label>
+              <label>Reverse ~6 km/h (.wav, optional) <input type="file" id="avasWavRev" accept=".wav,audio/wav" /></label>
+            </div>
+            <button class="btn btn-primary" id="runAvasUploadBtn">Analyze Uploaded WAVs</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>1/3-Octave Spectrum (160 Hz – 5 kHz) &amp; Pitch Shift</h2>
+              <span id="avasStatusBadge" class="badge">READY</span>
+            </div>
+            <canvas id="avasCanvas" width="640" height="250"></canvas>
+            <div id="avasMetrics" class="mini-kpis"></div>
+            <div id="avasChecks" class="checks-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AIS-189/190 OTA TAB -->
+      <section class="tab-panel" id="tab-ota">
+        <div class="split-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>OTA Campaign &amp; RXSWIN Manifest</h2>
+              <button class="btn btn-ghost" id="loadOtaSample">Load eBus AEBS OTA Sample</button>
+            </div>
+            <textarea id="otaJsonInput" rows="15" placeholder="Paste AIS-189/190 OTA manifest JSON..."></textarea>
+            <button class="btn btn-primary" id="runOtaBtn">Evaluate Homologation Impact</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>SUMS / CSMS Rollout Decision</h2>
+              <span id="otaStatusBadge" class="badge">READY</span>
+            </div>
+            <div id="otaDecisionBanner" class="decision-banner">Run an OTA manifest to determine ARAI/ICAT Extension of Approval impact.</div>
+            <div id="otaChecks" class="checks-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
